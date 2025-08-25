@@ -1,0 +1,278 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background:skyblue;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 100px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 99;
+}
+
+.logo {
+  font-size: 2em;
+  color: #fff;
+  user-select: none;
+}
+
+.navigation a {
+  position: relative;
+  font-size: 1.1em;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  margin-left: 40px;
+}
+
+.navigation a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 3px;
+  background: #64a3d6;
+  border-radius: 5px;
+  transition: 0.3s;
+  transform: scaleX(0);
+  transform-origin: right;
+}
+
+.navigation a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.navigation .btnLogin-popup {
+  width: 130px;
+  height: 50px;
+  background: transparent;
+  border: 2px solid #fff;
+  outline: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1.1em;
+  color: #fff;
+  font-weight: 500;
+  margin-left: 40px;
+  transition: 0.5s;
+}
+
+.navigation .btnLogin-popup:hover {
+  background: #fff;
+  color: rgb(87, 198, 231);
+}
+
+.wrapper {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  width: 400px;
+  background: #fff;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+  z-index: 100;
+  transition: transform 0.3s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wrapper.active-popup {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.wrapper .icon-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 1.5em;
+  cursor: pointer;
+}
+
+.form-box {
+  display: none;
+}
+
+.wrapper.active .register {
+  display: block;
+}
+
+.wrapper:not(.active) .login {
+  display: block;
+}
+
+.input-box {
+  position: relative;
+  width: 100%;
+  margin: 30px 0;
+  border-bottom: 2px solid #ccc;
+}
+
+.input-box label {
+  position: absolute;
+  top: 50%;
+  left: 5px;
+  transform: translateY(-50%);
+  color: #999;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.input-box input:focus ~ label,
+.input-box input:valid ~ label {
+  top: -5px;
+  font-size: 12px;
+  color: rgb(66, 165, 211);
+}
+
+.input-box input {
+  width: 100%;
+  height: 40px;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0 35px 0 5px; 
+}
+
+.input-box .icon {
+  position: absolute;
+  right: 8px; 
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgb(92, 195, 236);
+}
+
+
+
+.btn {
+  width: 100%;
+  height: 45px;
+  border: none;
+  background: rgb(79, 157, 221);
+  color: #fff;
+  border-radius: 6px;
+  font-size: 1em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: rgb(71, 207, 112);
+}
+
+.remember-forgot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9em;
+  color: #555;
+  margin: 10px 0 20px;
+}
+
+.login-register {
+  font-size: 0.9em;
+  color: #555;
+  text-align: center;
+}
+
+.login-register a {
+  color: rgb(97, 165, 228);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  header {
+    padding: 15px 40px;
+  }
+
+  .logo {
+    font-size: 1.5em;
+  }
+
+  .navigation a {
+    font-size: 1em;
+    margin-left: 20px;
+  }
+
+  .navigation .btnLogin-popup {
+    width: 110px;
+    height: 40px;
+    font-size: 1em;
+    margin-left: 20px;
+  }
+
+  .wrapper {
+    width: 90%;
+    padding: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  header {
+    padding: 10px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .logo {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+  }
+
+  .navigation {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .navigation a {
+    margin: 8px 0;
+    font-size: 0.95em;
+  }
+
+  .navigation .btnLogin-popup {
+    width: 100%;
+    margin: 10px 0 0;
+    height: 40px;
+    font-size: 0.95em;
+  }
+
+  .wrapper {
+    width: 95%;
+    padding: 20px;
+  }
+
+  .input-box {
+    margin: 20px 0;
+  }
+
+  .btn {
+    height: 40px;
+    font-size: 0.9em;
+  }
+
+  .remember-forgot,
+  .login-register {
+    font-size: 0.8em;
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+}
